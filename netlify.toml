@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static PWA: index.html sits at the repository root and there is no build step,
+# so no build command is set. Netlify still installs the packages in package.json,
+# which the license-account function needs.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
